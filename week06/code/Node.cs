@@ -11,7 +11,9 @@ public class Node
 
     public void Insert(int value)
     {
-        // TODO Start Problem 1
+        // Duplicates are not allowed (sorted set), so ignore them
+        if (value == Data)
+            return;
 
         if (value < Data)
         {
@@ -33,13 +35,24 @@ public class Node
 
     public bool Contains(int value)
     {
-        // TODO Start Problem 2
-        return false;
+        // Found it
+        if (value == Data)
+            return true;
+
+        // Smaller values live on the left, bigger ones on the right
+        if (value < Data)
+            return Left is not null && Left.Contains(value);
+
+        return Right is not null && Right.Contains(value);
     }
 
     public int GetHeight()
     {
-        // TODO Start Problem 4
-        return 0; // Replace this line with the correct return statement(s)
+        // An empty subtree has height 0
+        var leftHeight = Left?.GetHeight() ?? 0;
+        var rightHeight = Right?.GetHeight() ?? 0;
+
+        // This node counts as 1, plus the taller of the two subtrees
+        return 1 + Math.Max(leftHeight, rightHeight);
     }
 }

@@ -48,6 +48,16 @@ public static class Trees
     /// <param name="bst">the BinarySearchTree in which to insert the values</param>
     private static void InsertMiddle(int[] sortedNumbers, int first, int last, BinarySearchTree bst)
     {
-        // TODO Start Problem 5
+        // Base case: empty range, nothing left to insert
+        if (first > last)
+            return;
+
+        // Insert the middle value first so the tree stays balanced
+        var middle = (first + last) / 2;
+        bst.Insert(sortedNumbers[middle]);
+
+        // Then do the same for the left half and the right half (indexes only, no slicing)
+        InsertMiddle(sortedNumbers, first, middle - 1, bst);
+        InsertMiddle(sortedNumbers, middle + 1, last, bst);
     }
 }
